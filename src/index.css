@@ -1,0 +1,478 @@
+@import "tailwindcss";
+
+:root {
+  /* font family */
+  --font-header: "Great Vibes", cursive;
+  --font-sub-header: "Cormorant Garamond", serif;
+  --font-body: "Montserrat", sans-serif;
+
+  /* color */
+  --color-gold: #e3ce8b;
+  --color-btn: #886f6f;
+
+  /* accent */
+
+  --color-dark: #1b0c0c;
+  --color-black: #1b0c0c;
+  /* easing halus, dipakai di semua entrance animation */
+  --ease-smooth: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+body {
+  font-family: var(--font-body);
+}
+
+/* ========================= */
+/* ANIMASI LANGIT (AWAN BERGERAK) */
+/* ========================= */
+
+.sky-bg {
+  animation: kenBurnsDrift 25s ease-in-out infinite alternate;
+}
+
+@keyframes kenBurnsDrift {
+  0% {
+    transform: scale(1) translateX(0%);
+  }
+  50% {
+    transform: scale(1.1) translateX(-3%);
+  }
+  100% {
+    transform: scale(1.18) translateX(3%);
+  }
+}
+
+/* ========================= */
+/* ZOOM OUT PER LAYER (CASCADING) */
+/* ========================= */
+
+.layer-zoom-bg {
+  animation: layerZoomOut 3.4s var(--ease-smooth) forwards;
+  transform-origin: center center;
+}
+
+.layer-zoom-mid {
+  animation: layerZoomOut 3.4s var(--ease-smooth) 0.3s forwards;
+  transform-origin: center center;
+}
+
+.layer-zoom-fg {
+  animation: layerZoomOut 3.4s var(--ease-smooth) 0.6s forwards;
+  transform-origin: center center;
+}
+
+@keyframes layerZoomOut {
+  from {
+    transform: scale(2.5);
+  }
+  to {
+    transform: scale(1);
+  }
+}
+
+/* ========================= */
+/* ANIMASI FADE BAWAH KE ATAS */
+/* ========================= */
+
+.fade-move-down-to-up-one {
+  opacity: 0;
+  animation: fadeMoveDownToUp 4.2s var(--ease-smooth) 0.9s forwards;
+}
+
+.fade-move-down-to-up-two {
+  opacity: 0;
+  animation: fadeMoveDownToUp 4s var(--ease-smooth) 1.2s forwards;
+}
+
+@keyframes fadeMoveDownToUp {
+  from {
+    opacity: 0;
+    transform: translateY(90px) scale(0.94);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* ========================= */
+/* ANIMASI FADE KIRI KE KANAN */
+
+.fade-move-left-to-right {
+  opacity: 0;
+  animation:
+    fadeMoveLeftToRight 1.6s var(--ease-smooth) 1.5s forwards,
+    birdFloatLeft 3s ease-in-out 3.1s infinite;
+}
+
+@keyframes fadeMoveLeftToRight {
+  from {
+    opacity: 0;
+    transform: translateX(-90px) scale(0.9);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateX(0) scale(1);
+  }
+}
+
+/* ANIMASI FADE KANAN KE KIRI */
+
+.fade-move-right-to-left {
+  opacity: 0;
+  animation:
+    fadeMoveRightToLeft 1.6s var(--ease-smooth) 1.8s forwards,
+    birdFloatRight 3s ease-in-out 3.4s infinite;
+}
+
+@keyframes fadeMoveRightToLeft {
+  from {
+    opacity: 0;
+    transform: translateX(90px) scale(0.9);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateX(0) scale(1);
+  }
+}
+
+/* EFEK HIDUP (MELAYANG) */
+
+@keyframes birdFloatLeft {
+  0%,
+  100% {
+    transform: translateX(0) translateY(0) rotate(-2deg);
+  }
+
+  50% {
+    transform: translateX(12px) translateY(-8px) rotate(2deg);
+  }
+}
+
+@keyframes birdFloatRight {
+  0%,
+  100% {
+    transform: translateX(0) translateY(0) rotate(2deg);
+  }
+
+  50% {
+    transform: translateX(-12px) translateY(-8px) rotate(-2deg);
+  }
+}
+
+/* OVERLAY PUTIH SETELAH ANIMASI SELESAI */
+
+.white-overlay-flash {
+  opacity: 0;
+  animation: whiteOverlayFadeIn 1.9s var(--ease-smooth) 3s forwards;
+}
+
+@keyframes whiteOverlayFadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 0.5;
+  }
+}
+
+/* overlay button animationn */
+
+.opening-out {
+  animation: openingOut 3.3s var(--ease-smooth) forwards;
+}
+
+@keyframes openingOut {
+  0% {
+    opacity: 1;
+    transform: translateY(0);
+    filter: blur(0);
+  }
+
+  35% {
+    opacity: 1;
+    transform: translateY(-40px);
+    filter: blur(0);
+  }
+
+  100% {
+    opacity: 0;
+    transform: translateY(-120px);
+    filter: blur(10px);
+  }
+}
+
+/* ========================= */
+/* BUNGA MUNCUL SETELAH OVERLAY, LALU BERGOYANG TERTIUP ANGIN */
+/* ========================= */
+.bunga-kanan-atas {
+  opacity: 0;
+  transform-origin: top right;
+  animation:
+    bungaFadeIn 1.4s var(--ease-smooth) 4.9s forwards,
+    bungaSwayA 2.8s ease-in-out 6.3s infinite;
+}
+
+.bunga-kanan-bawah {
+  opacity: 0;
+  transform-origin: bottom right;
+  animation:
+    bungaFadeIn 1.4s var(--ease-smooth) 5.1s forwards,
+    bungaSwayB 3.5s ease-in-out 6.5s infinite;
+}
+
+.bunga-kiri-atas {
+  opacity: 0;
+  transform-origin: top left;
+  animation:
+    bungaFadeIn 1.4s var(--ease-smooth) 5.3s forwards,
+    bungaSwayC 2.5s ease-in-out 6.7s infinite;
+}
+
+.bunga-kiri-bawah {
+  opacity: 0;
+  transform-origin: bottom left;
+  animation:
+    bungaFadeIn 1.4s var(--ease-smooth) 5.5s forwards,
+    bungaSwayD 3.2s ease-in-out 6.9s infinite;
+}
+
+@keyframes bungaFadeIn {
+  from {
+    opacity: 0;
+    transform: scale(0.92);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* tiap bunga punya pola goyang beda biar gak kompak/kaku, kesannya alami */
+@keyframes bungaSwayA {
+  0%,
+  100% {
+    transform: rotate(0deg);
+  }
+  30% {
+    transform: rotate(0.7deg);
+  }
+  60% {
+    transform: rotate(-0.5deg);
+  }
+}
+
+@keyframes bungaSwayB {
+  0%,
+  100% {
+    transform: rotate(0deg);
+  }
+  35% {
+    transform: rotate(-0.6deg);
+  }
+  70% {
+    transform: rotate(0.8deg);
+  }
+}
+
+@keyframes bungaSwayC {
+  0%,
+  100% {
+    transform: rotate(0deg);
+  }
+  40% {
+    transform: rotate(0.6deg);
+  }
+  75% {
+    transform: rotate(-0.7deg);
+  }
+}
+
+@keyframes bungaSwayD {
+  0%,
+  100% {
+    transform: rotate(0deg);
+  }
+  25% {
+    transform: rotate(-0.7deg);
+  }
+  65% {
+    transform: rotate(1deg);
+  }
+}
+
+/* ========================= */
+/* KONTEN TEKS — MUNCUL SETELAH SEMUA BUNGA SETTLE */
+/* ========================= */
+
+.konten-hero {
+  opacity: 0;
+  animation: kontenHeroFadeIn 1.8s var(--ease-smooth) 7.1s forwards;
+}
+
+@keyframes kontenHeroFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ========================= */
+/* ANIMATION MOUSE BUTTON */
+/* ========================= */
+
+@keyframes mouseFloat {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(10px);
+  }
+}
+
+.mouse-float {
+  animation: mouseFloat 2s ease-in-out infinite;
+}
+
+/* ========================= */
+/* SECTION SETELAH HERO — MUNCUL SETELAH SELURUH ANIMASI HERO KELAR */
+/* ========================= */
+
+.konten-setelah-hero {
+  opacity: 0;
+  animation: kontenSetelahHeroFadeIn 1.2s var(--ease-smooth) 9s forwards;
+}
+
+@keyframes kontenSetelahHeroFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(40px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ========================= */
+/* SCROLL REVEAL — section setelah hero (event, gallery, rsvp, dst) */
+/* ========================= */
+
+.reveal-up {
+  opacity: 0;
+  transform: translateY(40px);
+  transition:
+    opacity 0.8s var(--ease-smooth),
+    transform 0.8s var(--ease-smooth);
+}
+
+.reveal-up.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ========================= */
+/* COUNTDOWN TIMER */
+/* ========================= */
+
+.countdown-box span:first-child {
+  transition: transform 0.2s var(--ease-smooth);
+}
+
+/* ========================= */
+/* EVENT CARD (Akad / Resepsi) */
+/* ========================= */
+
+.event-card {
+  transition: transform 0.3s var(--ease-smooth);
+}
+
+/* ========================= */
+/* GALLERY GRID & LIGHTBOX */
+/* ========================= */
+
+.gallery-item {
+  transform: scale(1);
+  transition: transform 0.3s var(--ease-smooth);
+}
+
+.gallery-item:active {
+  transform: scale(0.96);
+}
+
+.lightbox-overlay {
+  opacity: 0;
+  animation: lightboxFadeIn 0.25s var(--ease-smooth) forwards;
+}
+
+@keyframes lightboxFadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.lightbox-image {
+  animation: lightboxZoomIn 0.3s var(--ease-smooth) forwards;
+}
+
+@keyframes lightboxZoomIn {
+  from {
+    opacity: 0;
+    transform: scale(0.92);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* ========================= */
+/* FORM (RSVP & UCAPAN) */
+/* ========================= */
+
+.invitation-input {
+  width: 100%;
+  padding: 0.65rem 1rem;
+  border-radius: 0.75rem;
+  border: 1px solid var(--color-gold);
+  background-color: rgba(255, 255, 255, 0.7);
+  color: var(--color-dark);
+  font-family: var(--font-body);
+  font-size: 0.9rem;
+  outline: none;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.invitation-input:focus {
+  border-color: var(--color-btn);
+  box-shadow: 0 0 0 3px rgba(136, 111, 111, 0.15);
+}
+
+.option-pill {
+  flex: 1;
+  text-align: center;
+  padding: 0.5rem 0.75rem;
+  border-radius: 999px;
+  border: 1px solid var(--color-gold);
+  font-size: 0.8rem;
+  color: var(--color-dark);
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.option-pill.is-active {
+  background-color: var(--color-btn);
+  border-color: var(--color-btn);
+  color: #fff;
+}
